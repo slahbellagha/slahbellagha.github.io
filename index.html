@@ -3,245 +3,276 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Slah Eddine Bellagha | AI and full-stack developer</title>
-<meta name="description" content="Slah Eddine Bellagha, junior developer in Djerba, Tunisia. RAG and LLM apps, Python / FastAPI, React and Node.js. Open to remote work.">
+<title>Slah Eddine Bellagha | Developer</title>
+<meta name="description" content="I'm Slah, a junior developer from Djerba, Tunisia. I build AI-powered and full-stack web apps with Python, FastAPI, React and Node.js.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --limewash: #f4f7f8;
-    --ink: #17232f;
-    --ink-soft: #4a5866;
-    --door: #1c4f9f;
-    --door-deep: #143a77;
-    --sea: #2f9a9c;
-    --line: #d5dde2;
-    --measure: 40rem;
+    --bg: #ffffff;
+    --soft: #f5f7fa;
+    --text: #1d2733;
+    --muted: #5b6876;
+    --blue: #2557a7;
+    --blue-dark: #1b4285;
+    --border: #e3e8ee;
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
     margin: 0;
-    background: var(--limewash);
-    color: var(--ink);
-    font: 400 1.0625rem/1.6 "Instrument Sans", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font: 400 1.0625rem/1.65 "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
-  a { color: var(--door); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  a:hover { color: var(--door-deep); text-decoration-thickness: 2px; }
-  a:focus-visible, button:focus-visible { outline: 3px solid var(--sea); outline-offset: 3px; border-radius: 2px; }
-  h1, h2, h3 { font-family: "Bricolage Grotesque", system-ui, sans-serif; line-height: 1.1; margin: 0; }
-  h2 { font-size: 1.75rem; font-weight: 700; margin-bottom: 1.25rem; }
-  h3 { font-size: 1.25rem; font-weight: 700; }
+  a { color: var(--blue); }
+  a:hover { color: var(--blue-dark); }
+  a:focus-visible, .btn:focus-visible { outline: 3px solid #8fb1e6; outline-offset: 2px; border-radius: 6px; }
+  h1, h2, h3 { margin: 0; line-height: 1.2; }
+  h2 { font-size: 1.75rem; font-weight: 800; margin-bottom: .5rem; }
+  h3 { font-size: 1.15rem; font-weight: 700; }
   p { margin: 0 0 1rem; }
-  ul { margin: 0; padding-left: 1.1rem; }
-  li { margin-bottom: .35rem; }
+  .container { max-width: 62rem; margin: 0 auto; padding: 0 1.5rem; }
 
-  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+  /* Nav */
+  nav { border-bottom: 1px solid var(--border); }
+  nav .container { display: flex; align-items: center; justify-content: space-between; height: 4rem; }
+  nav .name { font-weight: 800; color: var(--text); text-decoration: none; }
+  nav ul { list-style: none; display: flex; gap: 1.5rem; margin: 0; padding: 0; }
+  nav ul a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: .95rem; }
+  nav ul a:hover { color: var(--text); }
 
-  /* Hero: the arch is the one bold thing on the page */
-  .hero {
-    display: grid;
-    grid-template-columns: minmax(16rem, 23rem) 1fr;
-    gap: clamp(2rem, 5vw, 4.5rem);
-    align-items: end;
-    padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(3rem, 7vw, 5.5rem);
+  /* Hero */
+  .hero { padding: 5rem 0 4rem; }
+  .hero .container { display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center; }
+  .hero h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 800; letter-spacing: -.02em; margin-bottom: 1rem; }
+  .hero .intro { font-size: 1.2rem; color: var(--muted); max-width: 36rem; }
+  .status { display: inline-flex; align-items: center; gap: .5rem; font-size: .95rem; font-weight: 600; color: #1f6b46; background: #e9f6ef; padding: .35rem .8rem; border-radius: 999px; margin-bottom: 1.25rem; }
+  .status::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: #2e9d63; }
+  .avatar {
+    width: 11rem; height: 11rem; border-radius: 50%;
+    background: var(--blue); color: #fff;
+    display: grid; place-items: center;
+    font-size: 3.2rem; font-weight: 800; letter-spacing: .02em;
   }
-  .arch {
-    position: relative;
-    aspect-ratio: 5 / 7;
-    background: var(--door);
-    border-radius: 999px 999px 0 0;
-    padding: 0 1.75rem 2rem;
-    display: flex;
-    align-items: flex-end;
-    color: #fff;
-    overflow: hidden;
-    animation: open 900ms cubic-bezier(.2,.7,.2,1) both;
-  }
-  .arch::before {
-    /* door studs, as on Djerbian doors */
-    content: "";
-    position: absolute;
-    inset: 22% 1.75rem auto;
-    height: 46%;
-    background-image: radial-gradient(circle, rgba(255,255,255,.55) 2.2px, transparent 2.6px);
-    background-size: 26px 26px;
-    background-position: center;
-    opacity: .5;
-  }
-  .arch h1 {
-    position: relative;
-    font-size: clamp(2.4rem, 5.4vw, 3.6rem);
-    font-weight: 800;
-    letter-spacing: -.02em;
-  }
-  @keyframes open { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
-  @media (prefers-reduced-motion: reduce) { .arch { animation: none; } }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+  .btn { display: inline-block; padding: .7rem 1.25rem; border-radius: 8px; font-weight: 700; text-decoration: none; border: 1.5px solid var(--blue); }
+  .btn.solid { background: var(--blue); color: #fff; }
+  .btn.solid:hover { background: var(--blue-dark); border-color: var(--blue-dark); color: #fff; }
+  .btn.outline { color: var(--blue); background: #fff; }
+  .btn.outline:hover { background: var(--soft); }
 
-  .intro { max-width: var(--measure); }
-  .intro .lead {
-    font-family: "Bricolage Grotesque", system-ui, sans-serif;
-    font-size: clamp(1.6rem, 3.2vw, 2.25rem);
-    font-weight: 500;
-    line-height: 1.2;
-    margin-bottom: 1.25rem;
-  }
-  .intro .avail { color: var(--ink-soft); }
-  .links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; padding: 0; list-style: none; }
-  .links li { margin: 0; }
-  .links a {
-    display: inline-block;
-    padding: .6rem 1.1rem;
-    border: 1.5px solid var(--door);
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: 600;
-  }
-  .links a.primary { background: var(--door); color: #fff; }
-  .links a.primary:hover { background: var(--door-deep); }
+  section { padding: 4rem 0; }
+  section.alt { background: var(--soft); }
+  .section-intro { color: var(--muted); margin-bottom: 2rem; max-width: 40rem; }
 
-  section { padding: clamp(2.5rem, 6vw, 4rem) 0; border-top: 1px solid var(--line); }
+  /* About */
+  .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; }
+  .facts { list-style: none; margin: 0; padding: 0; }
+  .facts li { padding: .7rem 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; gap: 1rem; }
+  .facts li span:first-child { color: var(--muted); }
+  .facts li span:last-child { font-weight: 600; text-align: right; }
 
-  /* Featured project */
-  .featured { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); }
-  .featured .meta { color: var(--ink-soft); margin: .4rem 0 1rem; }
-  .featured ul { color: var(--ink); }
-  .finding h3 { margin-bottom: .75rem; }
-  .finding p { max-width: 34rem; }
-  .dots { margin: 1.5rem 0 1rem; display: grid; gap: .9rem; }
-  .row { display: grid; grid-template-columns: 7.5rem 1fr; align-items: center; gap: 1rem; }
-  .row span { font-size: .95rem; color: var(--ink-soft); }
-  .strip { display: flex; gap: 6px; flex-wrap: wrap; }
-  .strip i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--sea); }
-  .strip i.bad { background: var(--ink); border-color: var(--ink); }
-  .key { font-size: .9rem; color: var(--ink-soft); }
+  /* Projects */
+  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; display: flex; flex-direction: column; }
+  .card.featured { grid-column: 1 / -1; padding: 2rem; }
+  .card p { color: var(--muted); }
+  .card .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: .25rem 0 1rem; padding: 0; list-style: none; }
+  .card .tags li { font-size: .82rem; font-weight: 600; color: var(--blue-dark); background: #eaf0fa; padding: .2rem .6rem; border-radius: 6px; }
+  .card .more { margin-top: auto; font-weight: 700; }
+  .featured-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; }
+  .featured ul.points { margin: 0 0 1rem; padding-left: 1.1rem; color: var(--muted); }
+  .featured ul.points li { margin-bottom: .4rem; }
+  .lesson { background: var(--soft); border-radius: 10px; padding: 1.25rem 1.4rem; }
+  .lesson h3 { font-size: 1rem; margin-bottom: .5rem; }
+  .lesson p { margin: 0 0 .6rem; color: var(--text); }
+  .lesson p:last-child { margin: 0; }
+  .label { font-size: .9rem; font-weight: 700; color: var(--blue); margin-bottom: .35rem; }
 
-  /* Other work */
-  .work { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem 3rem; }
-  .work article p { margin: .35rem 0 .5rem; max-width: 32rem; }
-  .work .stack { color: var(--ink-soft); font-size: .95rem; }
-  .work article.wide { grid-column: 1 / -1; }
+  /* Experience */
+  .job { display: grid; grid-template-columns: 12rem 1fr; gap: 2rem; }
+  .job .when { color: var(--muted); font-weight: 600; }
+  .job ul { margin: .75rem 0 0; padding-left: 1.1rem; color: var(--muted); }
 
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); }
-  dl { margin: 0; display: grid; grid-template-columns: 8.5rem 1fr; gap: .6rem 1rem; }
-  dt { font-weight: 600; }
-  dd { margin: 0; color: var(--ink); }
+  /* Skills */
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 2rem; }
+  .skills h3 { font-size: 1rem; margin-bottom: .4rem; }
+  .skills p { color: var(--muted); margin: 0; }
 
-  footer { padding: 2.5rem 0 3rem; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: .95rem; }
+  /* Contact */
+  .contact { text-align: center; }
+  .contact p { color: var(--muted); max-width: 34rem; margin: 0 auto 1.5rem; }
+  .contact .actions { justify-content: center; }
 
-  @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; align-items: start; }
-    .arch { max-width: 20rem; }
-    .featured, .work, .two { grid-template-columns: 1fr; }
-    dl { grid-template-columns: 1fr; gap: .15rem; }
-    dd { margin-bottom: .6rem; }
+  footer { border-top: 1px solid var(--border); padding: 1.5rem 0; color: var(--muted); font-size: .9rem; }
+
+  @media (max-width: 820px) {
+    nav ul { display: none; }
+    .hero { padding: 3rem 0 2.5rem; }
+    .hero .container { grid-template-columns: 1fr; }
+    .avatar { width: 6rem; height: 6rem; font-size: 1.8rem; order: -1; }
+    .about, .featured-grid, .projects, .job, .skills { grid-template-columns: 1fr; }
+    .job { gap: .25rem; }
   }
 </style>
 </head>
 <body>
-<main class="wrap">
 
-  <header class="hero">
-    <div class="arch"><h1>Slah Eddine Bellagha</h1></div>
-    <div class="intro">
-      <p class="lead">I build AI and full-stack web apps, from Djerba, Tunisia.</p>
-      <p>Final-year computer science student. I like taking an idea all the way: the data, the API, the interface, the tests, and checking that the result is actually right.</p>
-      <p class="avail">Open to remote work: about 20 hours a week now, full-time from June 2027. UTC+1. Arabic, French and English.</p>
-      <ul class="links">
-        <li><a class="primary" href="mailto:slahbellagha34@gmail.com">Email me</a></li>
-        <li><a href="https://github.com/slahbellagha">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/slah-bellagha-503116338/">LinkedIn</a></li>
-      </ul>
-    </div>
-  </header>
-
-  <section aria-labelledby="tutor">
-    <div class="featured">
-      <div>
-        <h2 id="tutor">RAG AI tutor</h2>
-        <p>An AI tutor that answers students only from their own course PDFs, cites the page it used, and says no to questions outside the course. Built on my own time in 2026, in a team of two.</p>
-        <p class="meta">Python, FastAPI, LangGraph, Chroma, React, Docker</p>
-        <ul>
-          <li>PDFs split into page-numbered passages, found with hybrid search: BM25 keywords plus bge-m3 vectors in Chroma, merged with Reciprocal Rank Fusion.</li>
-          <li>A LangGraph agent rewrites follow-up questions, answers with citations, refuses off-topic questions and remembers each student (SQLite).</li>
-          <li>Multiple-choice quizzes by Bloom level with an independent answer check, and short-answer grading with feedback.</li>
-          <li>Runs on a local model (Ollama) or a hosted one (Groq), switched with one setting. Tested with pytest on every push through GitHub Actions.</li>
-        </ul>
-        <p style="margin-top:1.25rem"><a href="https://github.com/slahbellagha/rag-ai-tutor">See the code on GitHub</a></p>
-      </div>
-      <div class="finding">
-        <h3>What testing it taught me</h3>
-        <p>I built an evaluation bench that uses a second model as a judge. It showed my first prompt made the tutor invent examples that weren't in the course. I rewrote the prompt and measured again.</p>
-        <div class="dots" role="img" aria-label="First prompt: 12 of 13 answers invented examples. Fixed prompt: 0 of 13.">
-          <div class="row"><span>First prompt</span><div class="strip"><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i></i></div></div>
-          <div class="row"><span>Fixed prompt</span><div class="strip"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-        </div>
-        <p class="key">Each dot is one answer. Filled means it invented an example: 12 of 13 before, 0 of 13 after.</p>
-        <p>On a 16-question benchmark it found the right passages every time and refused every off-topic question. The results are published in the README.</p>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="more">
-    <h2 id="more">Other work</h2>
-    <div class="work">
-      <article class="wide">
-        <h3>Rental-management platform</h3>
-        <p>Internship at Ben Younes Immobilier, June to July 2026. A complete platform for a real-estate agency, with separate spaces for clients, owners and admins: listings, bookings, payments and moderation. Built and deployed on Render.</p>
-        <p class="stack">React, Node.js / Express REST API, PostgreSQL, Supabase auth. <a href="https://github.com/slahbellagha/real-estate-rental-platform">Code</a></p>
-      </article>
-      <article>
-        <h3>TF-IDF search engine</h3>
-        <p>An inverted index with TF-IDF weighting and cosine similarity, with a desktop interface that shows the weights.</p>
-        <p class="stack">Python, NLTK, Tkinter</p>
-      </article>
-      <article>
-        <h3>Secure task-management API</h3>
-        <p>A REST API with authentication, OpenAPI documentation and a Python client.</p>
-        <p class="stack">Java, Spring Boot, Spring Security</p>
-      </article>
-      <article>
-        <h3>Big data on a Docker cluster</h3>
-        <p>HBase data modelling and Spark jobs on a Hadoop cluster I ran in Docker.</p>
-        <p class="stack">Hadoop, HBase, Spark, Docker</p>
-      </article>
-      <article>
-        <h3>Things I tried for fun</h3>
-        <p>An augmented-reality app in Unity with Vuforia, 3D scenes in Blender, and scripting in Roblox with Luau.</p>
-        <p class="stack">Unity, C#, Blender, Luau</p>
-      </article>
-    </div>
-  </section>
-
-  <section aria-labelledby="skills">
-    <div class="two">
-      <div>
-        <h2 id="skills">Skills</h2>
-        <dl>
-          <dt>AI and LLMs</dt><dd>RAG, LangChain, LangGraph, embeddings, hybrid search, Chroma, Ollama, Groq, prompt engineering, LLM-as-judge evaluation</dd>
-          <dt>Backend</dt><dd>Python / FastAPI, Node.js / Express, Java / Spring Boot, C# / ASP.NET Core MVC</dd>
-          <dt>Frontend</dt><dd>React, Vite, JavaScript, TypeScript, HTML, CSS</dd>
-          <dt>Data</dt><dd>PostgreSQL, Supabase, SQLite, Hadoop, HBase, Spark</dd>
-          <dt>Tools</dt><dd>Docker, GitHub Actions, Git, Linux, Render</dd>
-          <dt>ML</dt><dd>scikit-learn, pandas, NumPy, NLTK</dd>
-        </dl>
-      </div>
-      <div>
-        <h2>Education</h2>
-        <p><strong>Licence (bachelor's) in Computer Science and Multimedia</strong><br>ISIMG, Higher Institute of Computer Science and Multimedia of Gabès. Graduating June 2027.</p>
-        <p class="key">Courses include information retrieval, machine learning, big data, service-oriented architecture, web development and networks.</p>
-        <h2 style="margin-top:2.25rem">Languages</h2>
-        <p>Arabic (native), French (fluent), English (professional).</p>
-      </div>
-    </div>
-  </section>
-
-</main>
-<footer>
-  <div class="wrap">
-    Slah Eddine Bellagha, Djerba, Tunisia. Reach me at <a href="mailto:slahbellagha34@gmail.com">slahbellagha34@gmail.com</a>.
+<nav aria-label="Main">
+  <div class="container">
+    <a class="name" href="#top">Slah Eddine Bellagha</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
   </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="container">
+    <div>
+      <span class="status">Open to remote work</span>
+      <h1>Hi, I'm Slah. I build AI-powered and full-stack web apps.</h1>
+      <p class="intro">I'm a final-year computer science student from Djerba, Tunisia. I enjoy taking an idea all the way to something people can use, and then checking that it really works.</p>
+      <div class="actions">
+        <a class="btn solid" href="mailto:slahbellagha34@gmail.com">Email me</a>
+        <a class="btn outline" href="https://github.com/slahbellagha">GitHub</a>
+        <a class="btn outline" href="https://www.linkedin.com/in/slah-bellagha-503116338/">LinkedIn</a>
+      </div>
+    </div>
+    <div class="avatar" aria-hidden="true">SB</div>
+  </div>
+</header>
+
+<section class="alt" id="about">
+  <div class="container about">
+    <div>
+      <h2>About me</h2>
+      <p>I'm finishing my bachelor's in Computer Science and Multimedia at ISIMG Gabès, and I graduate in June 2027. I learn best by building things: a search engine, a rental platform for a real company, and an AI tutor that my teammate and I built in our own time.</p>
+      <p>Right now I'm most interested in applied AI (retrieval, agents, and making LLM answers trustworthy) and in full-stack web development with Python, React and Node.js. I'm looking for a remote role where I can ship real features and learn from a good team.</p>
+      <p>Outside of code I like making things in 3D and games, and I speak Arabic, French and English.</p>
+    </div>
+    <ul class="facts">
+      <li><span>Based in</span><span>Djerba, Tunisia (UTC+1)</span></li>
+      <li><span>Availability</span><span>About 20 h/week now, full-time from June 2027</span></li>
+      <li><span>Education</span><span>Bachelor's, ISIMG Gabès, 2027</span></li>
+      <li><span>Languages</span><span>Arabic, French, English</span></li>
+      <li><span>Work setup</span><span>Remote, employee or contractor</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <h2>Projects</h2>
+    <p class="section-intro">A few things I've built. The code for the first two is on GitHub.</p>
+    <div class="projects">
+
+      <article class="card featured">
+        <div class="featured-grid">
+          <div>
+            <h3>RAG AI tutor</h3>
+            <ul class="tags"><li>Python</li><li>FastAPI</li><li>LangGraph</li><li>Chroma</li><li>React</li><li>Docker</li></ul>
+            <p>An AI tutor that answers students using only their own course PDFs. Every answer cites the page it came from, and it politely refuses questions that aren't about the course. We built it as a team of two, outside of class.</p>
+            <ul class="points">
+              <li>Hybrid search (BM25 keywords plus bge-m3 embeddings) merged with Reciprocal Rank Fusion</li>
+              <li>A LangGraph agent with follow-up question rewriting and per-student memory</li>
+              <li>Quizzes by Bloom level with answer checking, and short-answer grading with feedback</li>
+              <li>Runs on a local model (Ollama) or a hosted one (Groq), tested on every push with GitHub Actions</li>
+            </ul>
+            <a class="more" href="https://github.com/slahbellagha/rag-ai-tutor">View on GitHub</a>
+          </div>
+          <div class="lesson">
+            <h3>What I learned building it</h3>
+            <p>I added an evaluation step where a second model checks each answer against the course. It showed that my first prompt made the tutor invent examples that weren't in the material, in 12 out of 13 answers.</p>
+            <p>After I rewrote the prompt, that dropped to 0 out of 13. On a 16-question test set, it also found the right passages every time and refused every off-topic question.</p>
+            <p>That taught me to measure an AI feature before trusting it.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Rental-management platform</h3>
+        <ul class="tags"><li>React</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>Supabase</li></ul>
+        <p>A full platform I built during my internship for a real-estate agency, with separate spaces for clients, owners and admins: listings, bookings, payments and moderation. Deployed on Render.</p>
+        <a class="more" href="https://github.com/slahbellagha/real-estate-rental-platform">View on GitHub</a>
+      </article>
+
+      <article class="card">
+        <h3>TF-IDF search engine</h3>
+        <ul class="tags"><li>Python</li><li>NLTK</li><li>Tkinter</li></ul>
+        <p>A small search engine from scratch: an inverted index, TF-IDF weighting and cosine similarity, with a desktop interface that shows how each document is scored.</p>
+      </article>
+
+      <article class="card">
+        <h3>Secure task-management API</h3>
+        <ul class="tags"><li>Java</li><li>Spring Boot</li><li>Spring Security</li></ul>
+        <p>A REST API with authentication, OpenAPI documentation and a Python client to use it.</p>
+      </article>
+
+      <article class="card">
+        <h3>Big data with Hadoop and Spark</h3>
+        <ul class="tags"><li>Hadoop</li><li>HBase</li><li>Spark</li><li>Docker</li></ul>
+        <p>HBase data modelling and Spark jobs running on a Hadoop cluster in Docker containers.</p>
+      </article>
+
+    </div>
+    <p class="section-intro" style="margin:1.75rem 0 0">For fun I've also made an augmented-reality app in Unity with Vuforia, 3D scenes in Blender, and scripts in Roblox (Luau).</p>
+  </div>
+</section>
+
+<section class="alt" id="experience">
+  <div class="container">
+    <h2>Experience</h2>
+    <p class="section-intro">Where I've worked so far.</p>
+    <div class="job">
+      <div class="when">June to July 2026</div>
+      <div>
+        <h3>Full-stack developer intern, Ben Younes Immobilier</h3>
+        <ul>
+          <li>Built and deployed the agency's rental-management platform end to end</li>
+          <li>React front end, Node.js / Express REST API on Render, PostgreSQL with Supabase authentication</li>
+          <li>Client, owner and admin roles covering listings, bookings, payments and moderation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <h2>Skills</h2>
+    <p class="section-intro">Tools I've used in real projects.</p>
+    <div class="skills">
+      <div><h3>AI and LLMs</h3><p>RAG, LangChain, LangGraph, embeddings, hybrid search, Chroma, Ollama, Groq, LLM evaluation</p></div>
+      <div><h3>Backend</h3><p>Python / FastAPI, Node.js / Express, Java / Spring Boot, C# / ASP.NET Core</p></div>
+      <div><h3>Frontend</h3><p>React, Vite, JavaScript, TypeScript, HTML, CSS</p></div>
+      <div><h3>Data</h3><p>PostgreSQL, Supabase, SQLite, Hadoop, HBase, Spark</p></div>
+      <div><h3>DevOps</h3><p>Docker, GitHub Actions, Git, Linux, Render</p></div>
+      <div><h3>Machine learning</h3><p>scikit-learn, pandas, NumPy, NLTK</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt contact" id="contact">
+  <div class="container">
+    <h2>Let's work together</h2>
+    <p>If you're hiring for a junior or part-time developer role, I'd love to hear from you. Email is the fastest way to reach me.</p>
+    <div class="actions">
+      <a class="btn solid" href="mailto:slahbellagha34@gmail.com">slahbellagha34@gmail.com</a>
+      <a class="btn outline" href="https://www.linkedin.com/in/slah-bellagha-503116338/">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">Slah Eddine Bellagha, Djerba, Tunisia</div>
 </footer>
+
 </body>
 </html>
